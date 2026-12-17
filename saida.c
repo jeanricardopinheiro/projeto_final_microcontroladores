@@ -19,25 +19,25 @@ void config_PWM(void){
 }
 
 void aplica_controle(float U){
-	//limita sturacao
+	//limita a saturacao
 	if(U > 100.0f) U = 100.0f;
 	if(U < 0.0f)   U = 0.0f;
 
-	//255 e 0 do ocr0a tem outras funcao
-	if(U <= 0.0f){
-		//desliga fast pwm
+	//converte o duty que vem do controle de %->int
+	uint8_t duty = (uint8_t)(U * 255.0f / 100.0f);
+
+	if(duty == 0){
+		//desliga pwm e leva para 0V
 		TCCR0A &= ~(1 << COM0A1);
 		PORTD &= ~(1 << PORTD6);
 
-		}else if(U >= 100.0f){
-		//desliga fast pwm
+	}else if(duty == 255){
+		//desliga pwm e leva para 5V
 		TCCR0A &= ~(1 << COM0A1);
 		PORTD |= (1 << PORTD6);
-
-		}else{
-		//calcula o duty cicle com o que vem do controle
-		OCR0A = (uint8_t)(U * 255.0f / 100.0f);
-		//liga o pwm
+	}else{
+		//aplica o duty
+		OCR0A = duty;
 		TCCR0A |= (1 << COM0A1);
 	}
 }

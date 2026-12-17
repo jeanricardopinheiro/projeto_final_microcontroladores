@@ -12,8 +12,8 @@
 //parametros
 #define T  0.004166f
 #define TU (2.0f / T)
-#define Kp 38.7975f
-#define Ti 12.8683f
+#define Kp 1.0f
+#define Ti 1.0f
 #define histerese 1.0f
 
 //zerar var pi

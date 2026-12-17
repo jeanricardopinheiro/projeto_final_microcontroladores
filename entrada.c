@@ -5,6 +5,7 @@
 
 #include "entrada.h"
 #include "filtro.h"
+#include "sinais.h"
 
 //amostragem a 240hz
 #define AMOSTRAS_POR_LINHA 1   //
@@ -32,19 +33,22 @@ ISR(ADC_vect){
 
 void inicializarADC(void){
 
-	DIDR0 = (1 << ADC0D);
-	ADMUX = (1 << REFS1) | (1 << REFS0);   // referência interna 1.1 V
+	DIDR0 = (1 << ADC0D); //usando PC0 desliga digital
+	ADMUX = (1 << REFS1) | (1 << REFS0);   // referencia de  1.1 V, AD0 e alinha direita
+	//liga adc, timer, interrupcao do vect, e velocidade de operacao
 	ADCSRA = (1 << ADEN) | (1 << ADATE) | (1 << ADIE) | (1 << ADPS2) | (1 << ADPS1) | (1 << ADPS0);
-	ADCSRB = (1 << ADTS2) | (1 << ADTS0);
+	ADCSRB = (1 << ADTS2) | (1 << ADTS0); //compare no B
 
-	// Timer1 em CTC, prescaler 8: 16 MHz / 8 / (8332+1) = 240 Hz
-	TCCR1A = 0;
-	TCCR1B = (1 << WGM12) | (1 << CS11);
-	OCR1A = 8332;
-	OCR1B = 8332;
-	TIMSK1 = 0;
-	TIFR1 = (1 << OCF1B);
 
-	DDRB |= (1<<PB5); //defini o pb5 pra ser saida e eu ver se ele amostra certo no osciloscopio
+	//timer CTC pre escaler de 8 para operar a 240hz
+	TCCR1A = 0; //ctc
+	TCCR1B = (1 << WGM12) | (1 << CS11); //pre escaler 8
+	//o A configura a freq e o B quando dipara ADC
+	OCR1A = 8332; //periodo 16 MHz / 8 / (8332+1) = 240 H
+	OCR1B = 8332; //disparo do adc
+	TIMSK1 = 0; //desativa interrupcao timer1
+	TIFR1 = (1 << OCF1B);//limpa a flag
+
+	DDRB |= (1<<DDB5); //defini o pb5 pra ser saida e eu ver se ele amostra certo no osciloscopio
 
 }
