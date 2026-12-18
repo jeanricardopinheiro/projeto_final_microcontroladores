@@ -1,5 +1,5 @@
 
-
+#include <xc.h>
 #include <avr/io.h>
 #include <avr/interrupt.h>
 
@@ -44,7 +44,7 @@ void inicializarADC(void){
 	TCCR1A = 0; //ctc
 	TCCR1B = (1 << WGM12) | (1 << CS11); //pre escaler 8
 	//o A configura a freq e o B quando dipara ADC
-	OCR1A = 8332; //periodo 16 MHz / 8 / (8332+1) = 240 H
+	OCR1A = 8332; //periodo 8*(8332+1)/16 MHz = 4.16m= periodo e  = 240 Hz
 	OCR1B = 8332; //disparo do adc
 	TIMSK1 = 0; //desativa interrupcao timer1
 	TIFR1 = (1 << OCF1B);//limpa a flag

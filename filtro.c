@@ -8,6 +8,7 @@
 //isso talvez de problema pois pode matar minha amostragem :|
 
 #include "filtro.h"
+#include <xc.h>
 #include <util/atomic.h>
 
 #define N 4 //4 amostras em 240 Hz = 1 periodo de 60 Hz

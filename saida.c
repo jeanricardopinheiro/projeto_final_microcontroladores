@@ -1,5 +1,5 @@
 //configurando o pwm
-
+#include <xc.h>
 #include <avr/io.h>
 #include <stdint.h>
 #include "saida.h"

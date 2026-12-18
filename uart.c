@@ -1,5 +1,6 @@
 #include "config.h"
 #include "uart.h"
+#include <xc.h>
 #include <avr/io.h>
 #include <avr/interrupt.h>
 #include <stdlib.h>

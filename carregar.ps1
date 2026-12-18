@@ -15,7 +15,7 @@ if (-not (Test-Path "temp_control.hex")) {
 Write-Host ""
 Write-Host "Enviando firmware para Arduino Uno..."
 
-& arduino-cli upload -p COM6 -b arduino:avr:uno --input-file "temp_control.hex"
+& arduino-cli upload -p COM5 -b arduino:avr:uno --input-file "temp_control.hex"
 
 if ($LASTEXITCODE -ne 0) {
     Write-Host "ERRO: falha no upload!" -ForegroundColor Red
